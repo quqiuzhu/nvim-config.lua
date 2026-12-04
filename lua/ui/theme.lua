@@ -4,7 +4,7 @@
 -- https://github.com/nvim-treesitter/nvim-treesitter
 -- https://github.com/RRethy/nvim-treesitter-textsubjects
 local function setup_treesitter()
-    -- 1. 定义要安装的语言
+    -- 1. 定义要安装的语言(解析器)
     local selected = {
         'c',
         'cpp',
@@ -14,7 +14,7 @@ local function setup_treesitter()
         'rust',
         'ruby',
         'javascript',
-        -- 'swift', -- swift 语法需要 tree-sitter CLI 生成解析器; 未安装该工具时保持注释, 否则每次启动都会告警
+        -- 'swift', -- swift 解析器需要额外的生成步骤, 默认不启用
         'tsx',
         'typescript',
         'lua',
@@ -24,7 +24,6 @@ local function setup_treesitter()
         'sql',
         'solidity',
         'svelte',
-        'verilog',
         'yaml',
         'toml',
         'vim',
@@ -35,23 +34,17 @@ local function setup_treesitter()
         'scala',
         'proto'
     }
-    -- 2. 兼容两代 nvim-treesitter 分支
-    -- 传统 master 分支(本项目已锁定该分支): 使用 nvim-treesitter.configs.setup(),
-    --   支持 ensure_installed, 解析器用系统 cc/clang 本地编译, 无需安装 tree-sitter CLI。
-    -- 新版 main 分支: 没有 configs 模块, 使用 require('nvim-treesitter').install() 安装解析器,
-    --   高亮默认全局开启, 但编译解析器依赖 tree-sitter CLI。
-    local ok_configs, configs = pcall(require, 'nvim-treesitter.configs')
-    if ok_configs then
-        configs.setup({
-            ensure_installed = selected,
-            highlight = {enable = true, additional_vim_regex_highlighting = false}
-        })
-    else
-        local ok_ts, ts = pcall(require, 'nvim-treesitter')
-        if ok_ts and ts.install then
-            ts.install(selected)
-        end
-    end
+    -- 2. 安装/更新解析器与查询(main 分支 API)。异步执行, 已安装时为 no-op。
+    --    编译解析器依赖 tree-sitter CLI (>=0.26.1) 与 C 编译器。
+    require('nvim-treesitter').install(selected)
+
+    -- 3. main 分支不再自动开启高亮: 高亮改由 Neovim 内建提供, 需按 filetype 显式启动。
+    --    对没有对应解析器的 filetype, vim.treesitter.start 会报错, 故用 pcall 静默忽略。
+    vim.api.nvim_create_autocmd('FileType', {
+        callback = function()
+            pcall(vim.treesitter.start)
+        end,
+    })
 end
 
 local function setup_colorizer()
@@ -136,9 +129,10 @@ function theme:plugins()
     return {
         {
             'nvim-treesitter/nvim-treesitter',
-            -- 锁定 master 分支: 提供 nvim-treesitter.configs, 且用系统 cc/clang 编译解析器,
-            -- 不依赖 tree-sitter CLI。若想改用 main 分支(新特性), 需先安装 tree-sitter 命令行工具。
-            branch = 'master',
+            -- main 分支: 适配 Neovim 0.12 的官方推荐分支。master 分支已冻结,
+            -- 其 query predicate 与 0.12 的 iter_matches 返回结构不兼容, 会导致 markdown 注入报错。
+            -- 前置依赖: tree-sitter CLI (>=0.26.1) 与 C 编译器 (见 docs/DEPENDENCIES.md)。
+            branch = 'main',
             build = ':TSUpdate',
             lazy = false,
             priority = 900,

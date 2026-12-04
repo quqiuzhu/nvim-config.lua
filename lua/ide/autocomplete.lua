@@ -142,12 +142,6 @@ local function setup_lsp()
         end
         config.capabilities = capabilities
         config.flags = {debounce_text_changes = 150}
-        if config.handlers == nil then
-            config.handlers = {
-                ['textDocument/publishDiagnostics'] = function()
-                end
-            }
-        end
         vim.lsp.config(server, config)
         vim.lsp.enable(server)
     end

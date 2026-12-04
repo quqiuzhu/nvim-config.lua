@@ -41,12 +41,8 @@ local function setup()
             },
             prettier = {args = {'--stdin-filepath', '$FILENAME', '--single-quote'}}
         },
-        -- 格式化选项
-        format_on_save = {
-            -- 可以设置为 true 来启用保存时自动格式化
-            -- timeout_ms = 500,
-            -- lsp_fallback = true,
-        },
+        -- 格式化选项: 默认关闭保存时自动格式化 (设为 true 可启用)
+        -- format_on_save = { timeout_ms = 500, lsp_fallback = true },
         -- 格式化后的通知
         notify_on_error = true
     })

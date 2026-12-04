@@ -116,6 +116,21 @@
 - ✅ 功能保持完全一致
 - ✅ 更简洁的配置
 
+#### 升级原则
+
+所有插件升级都遵循同一组原则，保证迁移成本最小：
+
+- **保持用户习惯**：能保持的快捷键一定保持（如 `<Leader>f`、`gcc`）。
+- **详细记录变化**：每次升级都记录「原插件 → 新插件 → 原因 → 兼容性」。
+- **提供迁移指南**：新增/变化的快捷键与依赖在本文档与
+  [docs/DEPENDENCIES.md](DEPENDENCIES.md) 中说明。
+- **支持回滚**：遇到问题时可在对应模块临时替换回旧插件。
+
+> 例：翻译插件升级到 `translate.nvim` 后功能与快捷键不变，但**新增了外部依赖**
+> `translate-shell`（命令行命令 `trans`）。安装方式见
+> [docs/DEPENDENCIES.md](DEPENDENCIES.md#4-mason-之外的外部依赖)。
+> 若要回滚，把模块里的插件地址换回 `voldikss/vim-translator` 即可。
+
 ---
 
 | Module           | Plugin                                    | Stars     | Description                                   |
@@ -127,7 +142,8 @@
 | ide.autocomplete | [hrsh7th/cmp-nvim-lsp][38]                | ![][1038] | nvim-cmp source for neovim builtin LSP client |
 | ide.autocomplete | [hrsh7th/cmp-buffer][39]                  | ![][1039] | nvim-cmp source for buffer words              |
 | ide.autocomplete | [hrsh7th/cmp-path][40]                    | ![][1040] | nvim-cmp source for path                      |
-| ide.autocomplete | [nvim-lua/lsp-status.nvim][42]            | ![][1042] | show nvim-lsp progress                        |
+| ide.autocomplete | [L3MON4D3/LuaSnip][48]                    | ![][1048] | snippet engine                                |
+| ide.autocomplete | [saadparwaiz1/cmp_luasnip][49]            | ![][1049] | nvim-cmp source for LuaSnip                   |
 | ide.autocomplete | [ray-x/lsp_signature.nvim][43]            | ![][1043] | complete function parameters                  |
 | ide.lint         | [mfussenegger/nvim-lint][36]              | ![][1036] | modern async linting with better performance  |
 | ide.lint         | [mason-tool-installer.nvim][35]           | ![][1035] | Install and upgrade linters & formatters      |
@@ -147,7 +163,6 @@
 | editor.tmux      | [numToStr/Navigator.nvim][18]             | ![][1018] | navigate between neovim splits and tmux panes |
 | editor.translate | [uga-rosa/translate.nvim][19]             | ![][1019] | modern Lua-based translation plugin           |
 | ui.theme         | [nvim-treesitter/nvim-treesitter][20]     | ![][1020] | config for highlighting of languages          |
-| ui.theme         | [RRethy/nvim-treesitter-textsubjects][21] | ![][1021] | smart selection highlighting                  |
 | ui.theme         | [navarasu/onedark.nvim][22]               | ![][1022] | A dark neovim colorscheme                     |
 | ui.theme         | [folke/tokyonight.nvim][44]               | ![][1044] | A dark neovim colorscheme                     |
 | ui.theme         | [catppuccin/nvim][45]                     | ![][1045] | A dark neovim colorscheme                     |
@@ -155,15 +170,14 @@
 | ui.theme         | [ellisonleao/gruvbox.nvim][47]            | ![][1047] | A dark neovim colorscheme                     |
 | ui.theme         | [NvChad/nvim-colorizer.lua][23]           | ![][1023] | modern colorizer with active maintenance      |
 | ui.theme         | [RRethy/vim-illuminate][24]               | ![][1024] | intelligent highlighting of word under cursor |
-| ui.explorer      | [kyazdani42/nvim-tree.lua][25]            | ![][1025] | file explorer                                 |
-| ui.explorer      | [kyazdani42/nvim-web-devicons][26]        | ![][1026] | common icons                                  |
+| ui.explorer      | [nvim-tree/nvim-tree.lua][25]             | ![][1025] | file explorer                                 |
+| ui.explorer      | [nvim-tree/nvim-web-devicons][26]         | ![][1026] | common icons                                  |
 | ui.dashboard     | [goolord/alpha-nvim][27]                  | ![][1027] | modern and customizable start screen          |
 | ui.outline       | [stevearc/aerial.nvim][28]                | ![][1028] | modern symbol outline with LSP + Treesitter   |
 | ui.finder        | [nvim-telescope/telescope.nvim][29]       | ![][1029] | highly extendable fuzzy finder over lists     |
-| ui.finder        | [ahmedkhalf/project.nvim][34]             | ![][1034] | change cwd to project's root                  |
 | ui.quickfix      | [folke/trouble.nvim][31]                  | ![][1031] | quickfix and location list                    |
 | ui.statusbar     | [nvim-lualine/lualine.nvim][32]           | ![][1032] | statusline                                    |
-| ui.tab           | [akinsho/nvim-bufferline.lua][33]         | ![][1033] | tabs                                          |
+| ui.tab           | [akinsho/bufferline.nvim][33]             | ![][1033] | buffer/tab line                               |
 
 [1]: https://github.com/neovim/nvim-lspconfig
 [2]: https://github.com/williamboman/mason.nvim
@@ -183,19 +197,17 @@
 [18]: https://github.com/numToStr/Navigator.nvim
 [19]: https://github.com/uga-rosa/translate.nvim
 [20]: https://github.com/nvim-treesitter/nvim-treesitter
-[21]: https://github.com/RRethy/nvim-treesitter-textsubjects
 [22]: https://github.com/navarasu/onedark.nvim
 [23]: https://github.com/NvChad/nvim-colorizer.lua
 [24]: https://github.com/RRethy/vim-illuminate
-[25]: https://github.com/kyazdani42/nvim-tree.lua
-[26]: https://github.com/kyazdani42/nvim-web-devicons
+[25]: https://github.com/nvim-tree/nvim-tree.lua
+[26]: https://github.com/nvim-tree/nvim-web-devicons
 [27]: https://github.com/goolord/alpha-nvim
 [28]: https://github.com/stevearc/aerial.nvim
 [29]: https://github.com/nvim-telescope/telescope.nvim
 [31]: https://github.com/folke/trouble.nvim
 [32]: https://github.com/nvim-lualine/lualine.nvim
-[33]: https://github.com/akinsho/nvim-bufferline.lua
-[34]: https://github.com/ahmedkhalf/project.nvim
+[33]: https://github.com/akinsho/bufferline.nvim
 [35]: https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim
 [36]: https://github.com/mfussenegger/nvim-lint
 [37]: https://github.com/hrsh7th/nvim-cmp
@@ -203,12 +215,13 @@
 [39]: https://github.com/hrsh7th/cmp-buffer
 [40]: https://github.com/hrsh7th/cmp-path
 [41]: https://github.com/williamboman/mason-lspconfig.nvim
-[42]: https://github.com/nvim-lua/lsp-status.nvim
 [43]: https://github.com/ray-x/lsp_signature.nvim
 [44]: https://github.com/folke/tokyonight.nvim
 [45]: https://github.com/catppuccin/nvim
 [46]: https://github.com/rebelot/kanagawa.nvim
 [47]: https://github.com/ellisonleao/gruvbox.nvim
+[48]: https://github.com/L3MON4D3/LuaSnip
+[49]: https://github.com/saadparwaiz1/cmp_luasnip
 [1001]: https://img.shields.io/github/stars/neovim/nvim-lspconfig
 [1002]: https://img.shields.io/github/stars/williamboman/mason.nvim
 [1003]: https://img.shields.io/github/stars/f-person/git-blame.nvim
@@ -227,19 +240,17 @@
 [1018]: https://img.shields.io/github/stars/numToStr/Navigator.nvim
 [1019]: https://img.shields.io/github/stars/uga-rosa/translate.nvim
 [1020]: https://img.shields.io/github/stars/nvim-treesitter/nvim-treesitter
-[1021]: https://img.shields.io/github/stars/RRethy/nvim-treesitter-textsubjects
 [1022]: https://img.shields.io/github/stars/navarasu/onedark.nvim
 [1023]: https://img.shields.io/github/stars/NvChad/nvim-colorizer.lua
 [1024]: https://img.shields.io/github/stars/RRethy/vim-illuminate
-[1025]: https://img.shields.io/github/stars/kyazdani42/nvim-tree.lua
-[1026]: https://img.shields.io/github/stars/kyazdani42/nvim-web-devicons
+[1025]: https://img.shields.io/github/stars/nvim-tree/nvim-tree.lua
+[1026]: https://img.shields.io/github/stars/nvim-tree/nvim-web-devicons
 [1027]: https://img.shields.io/github/stars/goolord/alpha-nvim
 [1028]: https://img.shields.io/github/stars/stevearc/aerial.nvim
 [1029]: https://img.shields.io/github/stars/nvim-telescope/telescope.nvim
 [1031]: https://img.shields.io/github/stars/folke/trouble.nvim
 [1032]: https://img.shields.io/github/stars/nvim-lualine/lualine.nvim
-[1033]: https://img.shields.io/github/stars/akinsho/nvim-bufferline.lua
-[1034]: https://img.shields.io/github/stars/ahmedkhalf/project.nvim
+[1033]: https://img.shields.io/github/stars/akinsho/bufferline.nvim
 [1035]: https://img.shields.io/github/stars/WhoIsSethDaniel/mason-tool-installer.nvim
 [1036]: https://img.shields.io/github/stars/mfussenegger/nvim-lint
 [1037]: https://img.shields.io/github/stars/hrsh7th/nvim-cmp
@@ -247,9 +258,10 @@
 [1039]: https://img.shields.io/github/stars/hrsh7th/cmp-buffer
 [1040]: https://img.shields.io/github/stars/hrsh7th/cmp-path
 [1041]: https://img.shields.io/github/stars/williamboman/mason-lspconfig.nvim
-[1042]: https://img.shields.io/github/stars/nvim-lua/lsp-status.nvim
 [1043]: https://img.shields.io/github/stars/ray-x/lsp_signature.nvim
 [1044]: https://img.shields.io/github/stars/folke/tokyonight.nvim
 [1045]: https://img.shields.io/github/stars/catppuccin/nvim
 [1046]: https://img.shields.io/github/stars/rebelot/kanagawa.nvim
 [1047]: https://img.shields.io/github/stars/ellisonleao/gruvbox.nvim
+[1048]: https://img.shields.io/github/stars/L3MON4D3/LuaSnip
+[1049]: https://img.shields.io/github/stars/saadparwaiz1/cmp_luasnip

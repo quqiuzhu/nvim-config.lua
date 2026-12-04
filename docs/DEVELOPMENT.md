@@ -32,15 +32,21 @@ nvim-config.lua/
 │   │   └── lint.lua       # 代码检查
 │   ├── main.lua           # 主配置文件
 │   └── ui/                # 用户界面
+│       ├── cowsay.lua     # 启动页 ASCII 动物与名言
+│       ├── dashboard.lua  # 启动页 (alpha-nvim)
 │       ├── explorer.lua   # 文件浏览器
 │       ├── finder.lua     # 文件查找
 │       ├── outline.lua    # 代码大纲
 │       ├── quickfix.lua   # 快速修复
+│       ├── startify.lua   # 启动页分区与配置
 │       ├── statusbar.lua  # 状态栏
 │       ├── tab.lua        # 标签页
 │       ├── terminal.lua   # 终端
 │       └── theme.lua      # 主题配置
-└── prompts/               # 文档目录
+├── tests/                 # plenary busted 测试与冒烟测试
+├── docs/                  # 用户与开发文档
+├── prompts/               # 早期设计记录
+└── Makefile               # fmt / deps / lint / test / smoke / build / dev
 ```
 
 ### 核心设计模式
@@ -154,7 +160,7 @@ m:load_plugins()  -- 加载插件
 
 - 文件查找
 - 内容搜索
-- 项目管理集成
+- 快捷键 / 命令 / 自动命令 / 帮助标签查找
 
 #### Theme (主题系统)
 
@@ -193,8 +199,9 @@ vim.g.lsp_server_configs = {
 
 1. 使用 Docker 环境进行隔离测试
 2. 检查插件加载状态：`:Lazy`
-3. 查看 LSP 状态：`:LspInfo`
+3. 查看 LSP 状态：`:checkhealth vim.lsp`（或 lspconfig 的 `:LspInfo`）
 4. 检查键位映射：`:map`
+5. 运行测试：`make lint` / `make test` / `make smoke`
 
 ## 构建和部署
 
@@ -217,7 +224,7 @@ make fmt
 
 ## 技术栈
 
-- **Neovim**: 0.5.0+
+- **Neovim**: 0.11+（本配置实测于 0.12.x）
 - **Lua**: 配置语言
 - **lazy.nvim**: 插件管理器
 - **Mason**: LSP/DAP/Linter/Formatter 管理
