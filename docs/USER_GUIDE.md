@@ -33,7 +33,7 @@
 2. **克隆配置并建立软链接**：
 
    ```bash
-   git clone --recurse-submodules <repo-url> /your/path/nvim-config.lua
+   git clone --recurse-submodules https://github.com/quqiuzhu/nvim-config.lua /your/path/nvim-config.lua
    ln -s /your/path/nvim-config.lua ~/.config/nvim
    ```
 
@@ -57,7 +57,7 @@
 ### 方法二：Docker 环境（推荐用于试用）
 
 ```bash
-git clone --recurse-submodules <repo-url> /path/to/nvim-config
+git clone --recurse-submodules https://github.com/quqiuzhu/nvim-config.lua /path/to/nvim-config
 cd /path/to/nvim-config
 make build
 make dev dir=/path/to/your/code
@@ -116,6 +116,7 @@ make dev dir=/path/to/your/code
 - 异步执行，不阻塞编辑
 - 在 `BufEnter` / `BufWritePost` / `InsertLeave` 时自动触发
 - 仅当对应 linter 可执行文件存在时才启用（缺失则静默跳过）
+- 检查结果通过统一的诊断 UI 展示（默认静音行内标记，见下文「诊断与 LSP」）
 
 ### 4. 搜索和导航
 
@@ -227,6 +228,10 @@ make dev dir=/path/to/your/code
 | `<Space>D`       | 跳转到类型定义         |
 | `<Space>wa`/`wr`/`wl` | 工作区目录 添加/移除/列出 |
 
+> 说明：诊断的行内标记（虚拟文本 / 符号 / 下划线）默认关闭，以减少「满屏红色标记」的视觉干扰；
+> 诊断本身仍然可用——`<Space>e` 浮动窗查看**光标所在行**的详情、`[d`/`]d` 跳转、
+> `<Leader>xx`（Trouble）查看工作区列表。若当前行没有诊断，`<Space>e` 不会弹出窗口。
+
 ### 编辑与移动
 
 | 快捷键                       | 功能                                |
@@ -250,12 +255,11 @@ make dev dir=/path/to/your/code
 | 快捷键       | 功能                          |
 | ------------ | ----------------------------- |
 | `<Leader>a`  | 切换符号大纲 (aerial)         |
-| `<Leader>xx` | 打开诊断列表 (trouble)        |
-| `<Leader>xw` | 打开工作区诊断                |
-| `<Leader>xd` | 打开文档诊断                  |
-| `<Leader>xl` | 打开 location 列表            |
-| `<Leader>xq` | 打开 quickfix 列表            |
-| `gR`         | 列出 LSP 引用                 |
+| `<Leader>xx` / `<Leader>xw` | 切换工作区诊断列表 (Trouble) |
+| `<Leader>xd` | 切换当前缓冲区诊断列表 (Trouble) |
+| `<Leader>xl` | 切换 location 列表 (Trouble) |
+| `<Leader>xq` | 切换 quickfix 列表 (Trouble) |
+| `gR`         | 切换 LSP 引用列表 (Trouble) |
 
 ### 调试
 

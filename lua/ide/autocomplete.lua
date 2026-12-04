@@ -85,13 +85,6 @@ local function setup_lsp()
         sources = {{name = 'nvim_lsp'}, {name = 'luasnip'}, {name = 'path'}, {name = 'buffer'}}
     }
 
-    -- See `:help vim.diagnostic.*` for documentation on any of the below functions
-    local opts = {noremap = true, silent = true}
-    vim.keymap.set('n', '<space>e', vim.diagnostic.open_float, opts)
-    vim.keymap.set('n', '[d', vim.diagnostic.goto_prev, opts)
-    vim.keymap.set('n', ']d', vim.diagnostic.goto_next, opts)
-    vim.keymap.set('n', '<space>q', vim.diagnostic.setloclist, opts)
-
     -- Use an on_attach function to only map the following keys
     -- after the language server attaches to the current buffer
     local on_attach = function(client, bufnr)
@@ -177,6 +170,21 @@ function lsp:plugins()
 end
 
 function lsp:config()
+    -- Keep diagnostic data available while muting the inline visual clutter.
+    vim.diagnostic.config({
+        virtual_text = false,
+        signs = false,
+        underline = false,
+    })
+
+    -- These built-in diagnostic actions should work even before an LSP attaches.
+    local opts = {noremap = true, silent = true}
+    vim.keymap.set('n', '<Space>e', function()
+        vim.diagnostic.open_float(0, {scope = 'line', border = 'rounded'})
+    end, opts)
+    vim.keymap.set('n', '[d', vim.diagnostic.goto_prev, opts)
+    vim.keymap.set('n', ']d', vim.diagnostic.goto_next, opts)
+    vim.keymap.set('n', '<Space>q', vim.diagnostic.setloclist, opts)
 end
 
 function lsp:mapping()

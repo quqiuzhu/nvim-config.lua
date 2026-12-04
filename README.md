@@ -21,7 +21,7 @@ Before this project, I was using [SpaceVim][spacevim], So I inherit habits and b
 The project is working in progress, you can try it by the docker image
 
 ```
-> git clone --recurse-submodules project/path/nvim-config.lua /your/path
+> git clone --recurse-submodules https://github.com/quqiuzhu/nvim-config.lua /your/path
 > cd /your/path
 > make dev dir=/your/code/explore/dir
 ```
@@ -36,7 +36,7 @@ Requires neovim 0.11+ (tested on 0.12.x).
 First, clone this project and submodules to you computer, and link to your nvim config path(~/.config/nvim)
 
 ```
-> git clone --recurse-submodules project/path/nvim-config.lua /your/path
+> git clone --recurse-submodules https://github.com/quqiuzhu/nvim-config.lua /your/path
 > ln -s /your/path ~/.config/nvim
 ```
 
@@ -231,7 +231,11 @@ Plain Vim editing is kept intact, then enhanced by [editor/enhance.lua](lua/edit
   ([LuaSnip][luasnip]), filesystem paths and the current buffer (in that priority order).
 - **[lsp_signature.nvim][lsp-signature]** renders the signature of the function being typed.
 - Diagnostics are surfaced via `vim.diagnostic`, and both the statusline ([lualine][lualine]) and
-  the [trouble][trouble] panel can render them.
+  the [trouble][trouble] panel can render them. **Inline markers are muted by default** —
+  `virtual_text`, `signs` and `underline` are disabled in
+  [autocomplete.lua](lua/ide/autocomplete.lua) to keep the screen calm. Diagnostics are still fully
+  usable: `<Space>e` opens a float for the current line, `[d`/`]d` navigate, and the
+  [trouble][trouble] panel lists them. The float is empty when the cursor line has no diagnostic.
 
 Key highlights: `<C-Space>` complete, `<Tab>`/`<S-Tab>` select, `<CR>` confirm, `gd` definition,
 `gr` references, `<Space>rn` rename, `<Space>ca` code action, `K` hover. Full list in
@@ -250,7 +254,8 @@ filetype, then **filtered by executable availability at runtime** (`vim.fn.execu
 missing linter silently degrades instead of erroring. Linting re-runs on `BufEnter`,
 `BufWritePost` and `InsertLeave`. Verified tooling is installed by
 [mason-tool-installer][tool-installer] (linters *and* formatters) on demand via
-`:MasonToolsInstall`. See the [Linter](#linter) table.
+`:MasonToolsInstall`. Lint results are reported through the same (muted-by-default) diagnostic UI as
+LSP diagnostics — see above. See the [Linter](#linter) table.
 
 ### Debugging
 
@@ -358,12 +363,11 @@ Default leader is `\`. Entries marked *(panel)* only apply inside that plugin's 
 | Outline | Normal | `o` / `l` / `h` | Toggle / open / close node *(panel)* |
 | Outline | Normal | `{` / `}` / `[[` / `]]` | Previous / next symbol *(panel)* |
 | Outline | Normal | `q` / `g?` | Close / help *(panel)* |
-| Quickfix | Normal | `<Leader>xx` | Open diagnostics (trouble) |
-| Quickfix | Normal | `<Leader>xw` | Open workspace diagnostics |
-| Quickfix | Normal | `<Leader>xd` | Open document diagnostics |
-| Quickfix | Normal | `<Leader>xl` | Open location list |
-| Quickfix | Normal | `<Leader>xq` | Open quickfix list |
-| Quickfix | Normal | `gR` | List LSP references |
+| Quickfix | Normal | `<Leader>xx` / `<Leader>xw` | Toggle workspace diagnostics (Trouble) |
+| Quickfix | Normal | `<Leader>xd` | Toggle current-buffer diagnostics (Trouble) |
+| Quickfix | Normal | `<Leader>xl` | Toggle location list (Trouble) |
+| Quickfix | Normal | `<Leader>xq` | Toggle quickfix list (Trouble) |
+| Quickfix | Normal | `gR` | Toggle LSP references (Trouble) |
 | Quickfix | Normal | `<CR>` / `o` | Jump / jump and close *(panel)* |
 | Quickfix | Normal | `<C-x>` / `<C-v>` / `<C-t>` | Open in split / vsplit / tab *(panel)* |
 | Quickfix | Normal | `r` / `m` / `K` | Refresh / toggle mode / hover *(panel)* |
@@ -420,7 +424,7 @@ Provided by plugins (all available after the owning plugin loads):
 | `:MasonInstall <pkg>` | mason.nvim | Install one mason package |
 | `:TSInstall <lang>` / `:TSUpdate` / `:TSUninstall <lang>` | nvim-treesitter | Manage tree-sitter parsers |
 | `:ConformInfo` | conform.nvim | Show formatter availability for current buffer |
-| `:Trouble` / `:Trouble lsp_references` … | trouble.nvim | Toggle the trouble panel |
+| `:Trouble diagnostics toggle` / `:Trouble lsp_references toggle` … | trouble.nvim v3 | Toggle a specific Trouble view |
 | `:AerialToggle` | aerial.nvim | Toggle the symbol outline |
 | `:NvimTreeToggle` / `:NvimTreeRefresh` | nvim-tree | Toggle / refresh the file tree |
 | `:Translate <engine> <target>` | translate.nvim | Translate text/selection |
@@ -448,7 +452,6 @@ Makefile (shell) targets:
 | `BufEnter` | `*` (nested) | — | Quit Neovim when nvim-tree is the last window | [explorer.lua](lua/ui/explorer.lua) |
 | `BufEnter`,`BufWritePost`,`InsertLeave` | all | `lint` | Run `lint.try_lint()` for the filetype | [lint.lua](lua/ide/lint.lua) |
 | `VimLeavePre` | — | `persistence` | Save the current session | [enhance.lua](lua/editor/enhance.lua) |
-| `WinClosed` | `*` | — | Close the trouble panel | [quickfix.lua](lua/ui/quickfix.lua) |
 | `DirChanged` | `*` | `alpha_temp` | Redraw the alpha dashboard (refresh MRU) | [startify.lua](lua/ui/startify.lua) |
 
 ## Language
