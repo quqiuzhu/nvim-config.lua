@@ -110,7 +110,6 @@ local function setup()
                 no = colors.red,
                 s = colors.orange,
                 S = colors.orange,
-                [''] = colors.orange,
                 ic = colors.yellow,
                 R = colors.violet,
                 Rv = colors.violet,
@@ -169,7 +168,7 @@ local function setup()
         -- Lsp server name .
         function()
             local msg = ''
-            local buf_ft = vim.api.nvim_buf_get_option(0, 'filetype')
+            local buf_ft = vim.bo.filetype
             local clients = vim.lsp.get_clients()
             if next(clients) == nil then
                 return msg
@@ -234,7 +233,7 @@ function statusline:new()
 end
 
 function statusline:plugins()
-    return {{'nvim-lualine/lualine.nvim', config = setup, dependencies = {'kyazdani42/nvim-web-devicons'}}}
+    return {{'nvim-lualine/lualine.nvim', config = setup, dependencies = {'nvim-tree/nvim-web-devicons'}}}
 end
 
 function statusline:config()

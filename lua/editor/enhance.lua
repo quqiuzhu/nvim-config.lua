@@ -20,8 +20,11 @@ local function setup_search()
 end
 
 local function setup_motion()
+    -- 说明: leap.nvim 已从 GitHub(ggandor/leap.nvim) 迁移到 Codeberg(见插件 URL)。
+    -- 新版把 `special_keys` 改名为 `keys`, 并移除了 Lightspeed 时代的键位
+    -- (repeat_search / next_phase_one_target / multi_accept / multi_revert),
+    -- 因此这里只保留仍受支持的选项, 避免传入已废弃字段。
     require('leap').setup({
-        max_phase_one_targets = nil,
         highlight_unlabeled_phase_one_targets = false,
         max_highlighted_traversal_targets = 10,
         case_sensitive = false,
@@ -29,15 +32,11 @@ local function setup_motion()
         substitute_chars = {},
         safe_labels = 'sfnut/SFNLHMUGTZ?',
         labels = 'sfnjklhodweimbuyvrgtaqpcxz/SFNJKLHODWEIMBUYVRGTAQPCXZ?',
-        special_keys = {
-            repeat_search = '<enter>',
-            next_phase_one_target = '<enter>',
+        keys = {
             next_target = {'<enter>', ';'},
             prev_target = {'<tab>', ','},
             next_group = '<space>',
-            prev_group = '<tab>',
-            multi_accept = '<enter>',
-            multi_revert = '<backspace>'
+            prev_group = '<tab>'
         }
     })
 
@@ -150,7 +149,9 @@ function edit:plugins()
             }
         },
         {
-            'ggandor/leap.nvim',
+            -- leap.nvim 已迁移至 Codeberg, 原 GitHub 仓库(ggandor/leap.nvim)已被清空,
+            -- 继续用 GitHub 地址会拉到空的仓库导致 require('leap') 失败。
+            'https://codeberg.org/andyg/leap.nvim.git',
             event = 'VeryLazy',
             config = setup_motion,
             keys = {

@@ -17,7 +17,7 @@ type `:q` and run `nvim` again to experience.
 
 ## Installl
 
-Requires neovim 0.5.0+.
+Requires neovim 0.11+ (tested on 0.12.x).
 
 First, clone this project and submodules to you computer, and link to your nvim config path(~/.config/nvim)
 

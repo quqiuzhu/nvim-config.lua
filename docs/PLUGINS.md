@@ -4,18 +4,17 @@
 
 ### 2025-08-26 - 核心插件升级
 
-#### 第一批升级 - 翻译、笔记
+#### 第一批升级 - 翻译
 
 #### 第二批升级 - 代码检查、格式化、调试、注释、编辑增强
 
-#### 第三批升级 - 主题&UI、Markdown、会话管理
+#### 第三批升级 - 主题&UI、会话管理
 
 #### 第四批升级 - 符号大纲、启动页面、Telescope 优化
 
 | 原插件                          | 新插件                         | 升级原因                                          | 兼容性说明                                |
 | ------------------------------- | ------------------------------ | ------------------------------------------------- | ----------------------------------------- |
 | `voldikss/vim-translator`       | `uga-rosa/translate.nvim`      | 原插件停止维护，新插件是现代 Lua 实现，支持多引擎 | 保持相同快捷键 `<Leader>t` 和 `<Leader>w` |
-| `vhyrro/neorg`                  | `nvim-neorg/neorg`             | 插件迁移到新的官方组织，功能更完善                | 配置语法略有变化，但功能保持一致          |
 | `mhartington/formatter.nvim`    | `stevearc/conform.nvim`        | 新插件性能更好，配置更简单，支持 fallback         | 保持相同快捷键 `<Leader>f`                |
 | `diagnosticls-configs-nvim`     | `mfussenegger/nvim-lint`       | 现代异步 linting，更好的性能和配置                | 自动触发，无需手动配置                    |
 | `Pocco81/dap-buddy.nvim`        | `jay-babu/mason-nvim-dap.nvim` | 官方 Mason 生态内的替代方案                       | 自动安装调试器，更好的集成                |
@@ -23,7 +22,6 @@
 | `ggandor/lightspeed.nvim`       | `ggandor/leap.nvim`            | Leap 是 lightspeed 的继任版本                     | 快捷键从 `f/F/t/T` 改为 `s/S/gs`          |
 | `norcalli/nvim-colorizer.lua`   | `NvChad/nvim-colorizer.lua`    | 官方不更新，新 fork 在维护                        | 功能保持一致，配置语法略有变化            |
 | `yamatsum/nvim-cursorline`      | `RRethy/vim-illuminate`        | 维护更活跃，智能高亮同名符号                      | 新增 `]]` 和 `[[` 快捷键跳转引用          |
-| `npxbr/glow.nvim`               | `OXY2DEV/markview.nvim`        | markview 支持直接渲染                             | 保持 `<leader>p` 快捷键，新增实时渲染     |
 | `ethanholz/nvim-lastplace`      | `folke/persistence.nvim`       | Persistence 还能恢复 buffers 会话                 | 新增会话管理快捷键 `<leader>qs/ql/qd`     |
 | `simrat39/symbols-outline.nvim` | `stevearc/aerial.nvim`         | 功能更强，支持 LSP + Treesitter                   | 新增快捷键 `<leader>a`，更丰富的导航功能  |
 | `mhinz/vim-startify`            | `goolord/alpha-nvim`           | 新一代 dashboard，更现代化                        | 保持启动页面功能，界面更美观              |
@@ -37,13 +35,6 @@
 - ✅ 支持多种翻译引擎
 - ✅ 更好的 Lua 集成
 - ⚠️ 需要安装 `translate-shell` 命令行工具
-
-**笔记功能 (neorg)**:
-
-- ✅ 更完善的工作区管理
-- ✅ 更好的 nvim-cmp 集成
-- ✅ 支持导出功能
-- ✅ 新增 `<Leader>n` 作为 neorg 专用前缀键
 
 **代码格式化 (conform.nvim)**:
 
@@ -94,12 +85,6 @@
 - ✅ 支持 LSP、Treesitter、正则表达式多种提供者
 - ✅ 新增快捷键：`]]`（下一个引用）、`[[`（上一个引用）
 - ✅ 更好的性能和可配置性
-
-**Markdown 渲染**:
-
-- ✅ **markview.nvim**: 直接在 Neovim 内实时渲染 markdown
-- ✅ 双重支持：实时渲染 + 外部预览
-- ✅ 更好的 markdown 编辑体验
 
 **会话管理 (persistence.nvim)**:
 
@@ -159,7 +144,6 @@
 | editor.enhance   | [windwp/nvim-autopairs][13]               | ![][1013] | autopairs                                     |
 | editor.enhance   | [fedepujol/move.nvim][14]                 | ![][1014] | move lines and selections up and down         |
 | editor.enhance   | [folke/persistence.nvim][15]              | ![][1015] | session management with buffer restoration    |
-| editor.note      | [nvim-neorg/neorg][17]                    | ![][1017] | modern note-taking with org-mode features     |
 | editor.tmux      | [numToStr/Navigator.nvim][18]             | ![][1018] | navigate between neovim splits and tmux panes |
 | editor.translate | [uga-rosa/translate.nvim][19]             | ![][1019] | modern Lua-based translation plugin           |
 | ui.theme         | [nvim-treesitter/nvim-treesitter][20]     | ![][1020] | config for highlighting of languages          |
@@ -180,7 +164,6 @@
 | ui.quickfix      | [folke/trouble.nvim][31]                  | ![][1031] | quickfix and location list                    |
 | ui.statusbar     | [nvim-lualine/lualine.nvim][32]           | ![][1032] | statusline                                    |
 | ui.tab           | [akinsho/nvim-bufferline.lua][33]         | ![][1033] | tabs                                          |
-| lang.markdown    | [OXY2DEV/markview.nvim][48]               | ![][1048] | real-time markdown rendering in neovim        |
 
 [1]: https://github.com/neovim/nvim-lspconfig
 [2]: https://github.com/williamboman/mason.nvim
@@ -197,7 +180,6 @@
 [13]: https://github.com/windwp/nvim-autopairs
 [14]: https://github.com/fedepujol/move.nvim
 [15]: https://github.com/folke/persistence.nvim
-[17]: https://github.com/nvim-neorg/neorg
 [18]: https://github.com/numToStr/Navigator.nvim
 [19]: https://github.com/uga-rosa/translate.nvim
 [20]: https://github.com/nvim-treesitter/nvim-treesitter
@@ -227,7 +209,6 @@
 [45]: https://github.com/catppuccin/nvim
 [46]: https://github.com/rebelot/kanagawa.nvim
 [47]: https://github.com/ellisonleao/gruvbox.nvim
-[48]: https://github.com/OXY2DEV/markview.nvim
 [1001]: https://img.shields.io/github/stars/neovim/nvim-lspconfig
 [1002]: https://img.shields.io/github/stars/williamboman/mason.nvim
 [1003]: https://img.shields.io/github/stars/f-person/git-blame.nvim
@@ -243,7 +224,6 @@
 [1013]: https://img.shields.io/github/stars/windwp/nvim-autopairs
 [1014]: https://img.shields.io/github/stars/fedepujol/move.nvim
 [1015]: https://img.shields.io/github/stars/folke/persistence.nvim
-[1017]: https://img.shields.io/github/stars/nvim-neorg/neorg
 [1018]: https://img.shields.io/github/stars/numToStr/Navigator.nvim
 [1019]: https://img.shields.io/github/stars/uga-rosa/translate.nvim
 [1020]: https://img.shields.io/github/stars/nvim-treesitter/nvim-treesitter
@@ -273,4 +253,3 @@
 [1045]: https://img.shields.io/github/stars/catppuccin/nvim
 [1046]: https://img.shields.io/github/stars/rebelot/kanagawa.nvim
 [1047]: https://img.shields.io/github/stars/ellisonleao/gruvbox.nvim
-[1048]: https://img.shields.io/github/stars/OXY2DEV/markview.nvim

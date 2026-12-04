@@ -68,7 +68,7 @@ function quickfix:new()
 end
 
 function quickfix:plugins()
-    return {{'folke/trouble.nvim', dependencies = 'kyazdani42/nvim-web-devicons', config = config}}
+    return {{'folke/trouble.nvim', dependencies = 'nvim-tree/nvim-web-devicons', config = config}}
 end
 
 function quickfix:config() end

@@ -21,7 +21,6 @@ nvim-config.lua/
 │   │   └── option.lua     # Vim 选项设置
 │   ├── editor/            # 编辑器增强功能
 │   │   ├── enhance.lua    # 编辑增强
-│   │   ├── note.lua       # 笔记功能
 │   │   ├── tmux.lua       # Tmux 集成
 │   │   └── translate.lua  # 翻译功能
 │   ├── ide/               # IDE 功能
@@ -31,8 +30,6 @@ nvim-config.lua/
 │   │   ├── format.lua     # 代码格式化
 │   │   ├── git.lua        # Git 集成
 │   │   └── lint.lua       # 代码检查
-│   ├── lang/              # 语言特定配置
-│   │   └── markdown.lua   # Markdown 支持
 │   ├── main.lua           # 主配置文件
 │   └── ui/                # 用户界面
 │       ├── explorer.lua   # 文件浏览器

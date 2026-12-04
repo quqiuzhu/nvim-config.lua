@@ -16,11 +16,9 @@ local module_names = {
     'ui.outline',
     'ui.quickfix',
     'ui.dashboard',
-    'lang.markdown',
     'editor.enhance',
     'editor.tmux',
-    'editor.translate',
-    'editor.note'
+    'editor.translate'
 }
 
 require('common.option')

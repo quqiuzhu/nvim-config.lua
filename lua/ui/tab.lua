@@ -80,10 +80,10 @@ end
 function bufferline:plugins()
     return {
         {
-            'akinsho/nvim-bufferline.lua',
+            'akinsho/bufferline.nvim',
             version = '*',
             config = setup,
-            dependencies = {'kyazdani42/nvim-web-devicons', 'nvim-colorizer.lua'}
+            dependencies = {'nvim-tree/nvim-web-devicons', 'NvChad/nvim-colorizer.lua'}
         }
     }
 end

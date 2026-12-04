@@ -112,9 +112,7 @@ local function setup_lsp()
         vim.keymap.set('n', '<space>rn', vim.lsp.buf.rename, bufopts)
         vim.keymap.set('n', '<space>ca', vim.lsp.buf.code_action, bufopts)
         vim.keymap.set('n', 'gr', vim.lsp.buf.references, bufopts)
-        vim.keymap.set('n', '<space>f', function()
-            vim.lsp.buf.format {async = true}
-        end, bufopts)
+        -- 格式化统一走 conform(见 ide/format.lua 的 <leader>f)，此处不再注册 LSP 格式化入口
     end
 
     -- The nvim-cmp almost supports LSP's capabilities so You should advertise it to LSP servers..
@@ -175,15 +173,6 @@ function lsp:plugins()
         {'hrsh7th/cmp-buffer'},
         {'hrsh7th/cmp-path'},
         {'hrsh7th/cmp-nvim-lsp'},
-        {
-            'nvim-lua/lsp-status.nvim',
-            config = function()
-                local ok, lsp_status = pcall(require, 'lsp-status')
-                if ok then
-                    lsp_status.config({})
-                end
-            end
-        },
         {
             'ray-x/lsp_signature.nvim',
             config = function()

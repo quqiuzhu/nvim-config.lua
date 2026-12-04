@@ -25,22 +25,7 @@
 - ✅ 功能行为基本一致
 - ⚠️ 需要额外安装依赖工具
 
-#### 2. 笔记插件升级
-
-**从**: `vhyrro/neorg` → **到**: `nvim-neorg/neorg`
-
-**升级原因**:
-- 插件迁移到官方组织维护
-- 更活跃的社区支持
-- 功能更加完善和稳定
-- 更好的文档和生态
-
-**兼容性保证**:
-- ✅ 核心功能保持一致
-- ✅ 文件格式完全兼容
-- ⚠️ 配置语法有轻微变化
-
-#### 3. 代码格式化插件升级
+#### 2. 代码格式化插件升级
 
 **从**: `mhartington/formatter.nvim` → **到**: `stevearc/conform.nvim`
 
@@ -56,7 +41,7 @@
 - ✅ 支持所有原有的格式化工具
 - ✅ 更好的错误处理
 
-#### 4. 代码检查插件升级
+#### 3. 代码检查插件升级
 
 **从**: `diagnosticls-configs-nvim` → **到**: `mfussenegger/nvim-lint`
 
@@ -71,7 +56,7 @@
 - ✅ 支持大部分原有的 linter
 - ⚠️ 需要手动安装 linter 工具
 
-#### 5. 调试插件升级
+#### 4. 调试插件升级
 
 **从**: `Pocco81/dap-buddy.nvim` → **到**: `jay-babu/mason-nvim-dap.nvim`
 
@@ -86,7 +71,7 @@
 - ✅ 新增便捷的调试快捷键
 - ✅ 更好的调试体验
 
-#### 6. 注释插件升级
+#### 5. 注释插件升级
 
 **从**: `terrortylor/nvim-comment` → **到**: `numToStr/Comment.nvim`
 
@@ -101,7 +86,7 @@
 - ✅ 新增块注释功能
 - ✅ 更多额外的注释快捷键
 
-#### 7. 快速跳转插件升级
+#### 6. 快速跳转插件升级
 
 **从**: `ggandor/lightspeed.nvim` → **到**: `ggandor/leap.nvim`
 
@@ -184,86 +169,6 @@ sudo pacman -S translate-shell
    - 选中要翻译的文本
    - 按 `<Leader>t` 或 `<Leader>w`
 
-### 笔记功能 (neorg)
-
-#### 新功能特性
-
-1. **工作区管理**:
-   ```lua
-   workspaces = {
-       notes = '~/notes',      -- 个人笔记
-       work = '~/work-notes',  -- 工作笔记
-   },
-   default_workspace = 'notes',
-   ```
-
-2. **自动补全集成**:
-   - 与 nvim-cmp 深度集成
-   - 支持标签、链接、任务等补全
-   - 智能语法补全
-
-3. **导出功能**:
-   - 支持导出为 Markdown
-   - 支持导出为 HTML
-   - 支持导出为 PDF
-
-4. **新的快捷键前缀**:
-   - `<Leader>n` 作为 neorg 专用前缀
-   - 更好的功能组织
-
-#### 配置变化
-
-**旧配置**:
-```lua
-{
-    'vhyrro/neorg',
-    lazy = false,
-    version = '*',
-    config = true
-}
-```
-
-**新配置**:
-```lua
-{
-    'nvim-neorg/neorg',
-    dependencies = { 'nvim-lua/plenary.nvim' },
-    build = ':Neorg sync-parsers',
-    ft = 'norg',
-    cmd = 'Neorg',
-    keys = {
-        {'<Leader>n', desc = 'Neorg commands'}
-    },
-    config = setup
-}
-```
-
-#### 主要命令
-
-| 命令 | 功能 |
-|------|------|
-| `:Neorg workspace notes` | 切换到笔记工作区 |
-| `:Neorg workspace work` | 切换到工作工作区 |
-| `:Neorg index` | 打开当前工作区索引 |
-| `:Neorg export` | 导出当前文件 |
-| `:Neorg sync-parsers` | 同步语法解析器 |
-
-#### 文件结构建议
-
-```
-~/notes/
-├── index.norg          # 主索引文件
-├── daily/              # 日记目录
-│   ├── 2025-01-16.norg
-│   └── ...
-├── projects/           # 项目笔记
-│   ├── project-a.norg
-│   └── project-b.norg
-└── reference/          # 参考资料
-    ├── books.norg
-    └── articles.norg
-```
-
 ## 迁移指南
 
 ### 翻译功能迁移
@@ -287,23 +192,6 @@ sudo pacman -S translate-shell
    }
    ```
 
-### 笔记功能迁移
-
-1. **创建工作区目录**:
-   ```bash
-   mkdir -p ~/notes ~/work-notes
-   ```
-
-2. **创建索引文件**:
-   ```bash
-   touch ~/notes/index.norg
-   ```
-
-3. **测试功能**:
-   - 运行 `:Neorg workspace notes`
-   - 创建新的 `.norg` 文件
-   - 测试语法高亮和补全
-
 ## 故障排除
 
 ### 翻译功能问题
@@ -319,20 +207,6 @@ sudo pacman -S translate-shell
 1. 检查终端编码设置
 2. 确保 Neovim 使用 UTF-8 编码
 
-### 笔记功能问题
-
-**问题**: 语法高亮不工作
-**解决方案**:
-1. 运行 `:Neorg sync-parsers`
-2. 重启 Neovim
-3. 检查文件扩展名是否为 `.norg`
-
-**问题**: 补全不工作
-**解决方案**:
-1. 确保 nvim-cmp 正常工作
-2. 检查 neorg 是否正确加载
-3. 重新加载配置
-
 ## 回滚指南
 
 如果升级后遇到问题，可以临时回滚到旧版本：
@@ -346,18 +220,6 @@ sudo pacman -S translate-shell
     init = function()
         -- 旧的配置代码
     end
-}
-```
-
-### 回滚笔记插件
-
-```lua
--- 在对应模块中临时替换
-{
-    'vhyrro/neorg',
-    lazy = false,
-    version = '*',
-    config = true
 }
 ```
 

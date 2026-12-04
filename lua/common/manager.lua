@@ -68,7 +68,9 @@ function manager:load_plugins()
             -- log = { "--since=3 days ago" }, -- show commits from the last 3 days
             log = {'-8'}, -- show the last 8 commits
             timeout = 120, -- kill processes that take more than 2 minutes
-            url_format = 'https://githubfast.com/%s.git',
+            -- 可通过环境变量 NVIM_GIT_URL_FORMAT 指定镜像，默认使用 GitHub 官方地址
+            -- 例: export NVIM_GIT_URL_FORMAT='https://githubfast.com/%s.git'
+            url_format = os.getenv('NVIM_GIT_URL_FORMAT') or 'https://github.com/%s.git',
             -- lazy.nvim requires git >=2.19.0. If you really want to use lazy with an older version,
             -- then set the below to false. This should work, but is NOT supported and will
             -- increase downloads a lot.
@@ -84,7 +86,11 @@ function manager:load_plugins()
             -- Repeated update/check operations will not run again until this
             -- cooldown period has passed.
             cooldown = 0
-        }
+        },
+        -- 本项目未使用 LuaRocks。关闭 rocks 可避免 lazy 自动识别插件内的 *.rockspec
+        -- 去调用 luarocks/hererocks 构建; 在未安装 luarocks 的环境下该过程会反复失败,
+        -- 并触发 "Too many rounds of missing plugins"。
+        rocks = {enabled = false}
     })
 end
 

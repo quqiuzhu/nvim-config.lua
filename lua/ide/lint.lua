@@ -137,12 +137,11 @@ local function setup_tools()
             'goimports', -- 或者 'gofmt', "goimports", "gofumpt"
             -- Python
             'black',
-            'isort',
-            -- Typst
-            'typstfmt'
+            'isort'
         },
         auto_update = false,
-        run_on_start = true
+        -- 不在每次启动时同步安装：避免拖慢启动/刷屏。需要安装时手动执行 :MasonToolsInstall
+        run_on_start = false
     }
 end
 

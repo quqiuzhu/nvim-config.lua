@@ -14,7 +14,7 @@ local function setup_treesitter()
         'rust',
         'ruby',
         'javascript',
-        'swift',
+        -- 'swift', -- swift 语法需要 tree-sitter CLI 生成解析器; 未安装该工具时保持注释, 否则每次启动都会告警
         'tsx',
         'typescript',
         'lua',
@@ -35,24 +35,22 @@ local function setup_treesitter()
         'scala',
         'proto'
     }
-    -- 2. 修复 ensure_installed 报错
-    -- 在新版 main 分支中，这个函数移动到了 .install 模块，且由于异步加载，建议增加判断
-    local ok_install, ts_install = pcall(require, 'nvim-treesitter.install')
-    if ok_install and ts_install.ensure_installed then
-        ts_install.ensure_installed(selected)
-    end
-
-    -- 3. 修复 nvim-treesitter.configs 报错
-    -- 注意：如果你在 main 分支，这个 require 必失败。
-    -- 我们改用新版的配置方式：直接设置 vim.g 变量或使用新的模块（如果存在）
+    -- 2. 兼容两代 nvim-treesitter 分支
+    -- 传统 master 分支(本项目已锁定该分支): 使用 nvim-treesitter.configs.setup(),
+    --   支持 ensure_installed, 解析器用系统 cc/clang 本地编译, 无需安装 tree-sitter CLI。
+    -- 新版 main 分支: 没有 configs 模块, 使用 require('nvim-treesitter').install() 安装解析器,
+    --   高亮默认全局开启, 但编译解析器依赖 tree-sitter CLI。
     local ok_configs, configs = pcall(require, 'nvim-treesitter.configs')
     if ok_configs then
-        configs.setup({highlight = {enable = true, additional_vim_regex_highlighting = false}})
+        configs.setup({
+            ensure_installed = selected,
+            highlight = {enable = true, additional_vim_regex_highlighting = false}
+        })
     else
-        -- 如果在 main 分支，configs 模块不存在
-        -- 新版 Treesitter 默认对所有缓冲区开启高亮，
-        -- 你通常不再需要手动调用 setup({ highlight = { enable = true } })
-        -- 如果要手动禁用某些 buffer 的高亮，需使用 vim.treesitter.stop()
+        local ok_ts, ts = pcall(require, 'nvim-treesitter')
+        if ok_ts and ts.install then
+            ts.install(selected)
+        end
     end
 end
 
@@ -138,6 +136,9 @@ function theme:plugins()
     return {
         {
             'nvim-treesitter/nvim-treesitter',
+            -- 锁定 master 分支: 提供 nvim-treesitter.configs, 且用系统 cc/clang 编译解析器,
+            -- 不依赖 tree-sitter CLI。若想改用 main 分支(新特性), 需先安装 tree-sitter 命令行工具。
+            branch = 'master',
             build = ':TSUpdate',
             lazy = false,
             priority = 900,

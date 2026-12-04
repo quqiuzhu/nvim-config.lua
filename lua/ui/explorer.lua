@@ -140,7 +140,9 @@ local function setup()
         vim.keymap.set('n', '<C-k>', api.node.show_info_popup, opts('Info'))
         vim.keymap.set('n', '.', api.node.run.cmd, opts('Run Command'))
     end
-    local ui_width = vim.api.nvim_list_uis()[1].width
+    -- 无 UI(如 --headless)时 nvim_list_uis() 为空, 回退到 vim.o.columns
+    local uis = vim.api.nvim_list_uis()
+    local ui_width = (uis[1] and uis[1].width) or vim.o.columns
     -- 定义屏幕尺寸的“分界点”和你期望的宽度
     local breakpoint = 200
     local width_for_large_screen = 48
@@ -175,7 +177,6 @@ local function setup()
         },
         hijack_directories = {enable = true, auto_open = true},
         update_focused_file = {enable = true, update_cwd = false, ignore_list = {}},
-        system_open = {cmd = '', args = {}},
         diagnostics = {
             enable = false,
             show_on_dirs = false,
@@ -260,8 +261,8 @@ end
 function filetree:plugins()
     return {
         {
-            'kyazdani42/nvim-tree.lua',
-            dependencies = {'kyazdani42/nvim-web-devicons', 'nvim-bufferline.lua'},
+            'nvim-tree/nvim-tree.lua',
+            dependencies = {'nvim-tree/nvim-web-devicons', 'akinsho/bufferline.nvim'},
             config = setup
         }
     }

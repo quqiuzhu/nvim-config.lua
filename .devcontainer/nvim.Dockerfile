@@ -13,7 +13,7 @@ RUN apt-get update \
       # Build essentials
       && DEBIAN_FRONTEND=noninteractive apt install -y build-essential autoconf libtool cmake pkg-config git \
       && apt install -y clang-format lua5.3 liblua5.3-dev ripgrep \
-      && curl -L -o nvim.appimage https://github.com/neovim/neovim/releases/download/v0.11.3/nvim-linux-x86_64.appimage \
+      && curl -L -o nvim.appimage https://github.com/neovim/neovim/releases/download/v0.12.5/nvim-linux-x86_64.appimage \
       && chmod u+x nvim.appimage \
       && ./nvim.appimage --appimage-extract \
       && ./squashfs-root/AppRun --version \

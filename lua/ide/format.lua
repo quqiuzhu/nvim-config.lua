@@ -26,8 +26,7 @@ local function setup()
             -- Other languages
             rust = {'rustfmt'},
             go = {'goimports'}, -- 或者 'gofmt', "goimports", "gofumpt"
-            python = {'black', 'isort'},
-            typst = {'typstfmt'}
+            python = {'black', 'isort'}
         },
         -- 自定义格式化器配置
         formatters = {
