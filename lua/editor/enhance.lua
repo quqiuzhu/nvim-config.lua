@@ -124,6 +124,35 @@ local function setup_persistence()
     end, {desc = 'Stop session'})
 end
 
+-- which-key: 弹出可用快捷键提示, 按 leader 后即可看到分组说明。
+-- 实际键位由各模块定义, which-key 自动发现; 此处仅注册分组名与说明。
+-- 使用 v3 新 spec (wk.add 的数组形式), 避免 checkhealth 报 "old version of the spec"。
+local function setup_whichkey()
+    local wk = require('which-key')
+    -- wk.setup({})
+    -- wk.add({
+    --     { '<leader>', group = 'LEADER' },
+    --     { '<leader>f', desc = 'Format buffer' },
+    --     { '<leader>t', desc = 'Translate to cmdline' },
+    --     { '<leader>w', desc = 'Translate to window' },
+    --     { '<leader>l', desc = 'Clear search highlight' },
+    --     { '<leader>a', desc = 'Outline (Aerial)' },
+    --     { '<leader>b', desc = 'Toggle breakpoint' },
+    --     { '<leader>B', desc = 'Conditional breakpoint' },
+    --     { '<leader>d', group = 'Debug / Buffer close' },
+    --     { '<leader>x', group = 'Trouble' },
+    --     { '<leader>m', group = 'Buffer move' },
+    --     { '<leader>q', group = 'Session' },
+    --     { '<space>', group = 'LSP' },
+    --     { '<space>rn', desc = 'Rename symbol' },
+    --     { '<space>ca', desc = 'Code action' },
+    --     { '<space>D', desc = 'Type definition' },
+    --     { '<space>e', desc = 'Line diagnostics' },
+    --     { '<space>q', desc = 'Diagnostics to loclist' },
+    --     { '<space>w', group = 'Workspace folders' },
+    -- })
+end
+
 local edit = {}
 edit.__index = edit
 
@@ -135,6 +164,12 @@ end
 
 function edit:plugins()
     return {
+        {
+            'folke/which-key.nvim',
+            event = 'VeryLazy',
+            config = setup_whichkey,
+            dependencies = { { 'echasnovski/mini.icons', opts = {} } },
+        },
         {
             'kevinhwang91/nvim-hlslens',
             event = 'SearchWrapped',

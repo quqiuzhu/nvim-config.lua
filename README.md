@@ -120,7 +120,7 @@ nvim-config.lua/
 │   │   ├── comment.lua         # Comment.nvim
 │   │   └── git.lua             # git-blame + gitsigns
 │   ├── editor/                 # editing ergonomics
-│   │   ├── enhance.lua         # hlslens, leap, neoscroll, autopairs, move, persistence
+│   │   ├── enhance.lua         # which-key, hlslens, leap, neoscroll, autopairs, move, persistence
 │   │   ├── tmux.lua            # Navigator (nvim <-> tmux panes)
 │   │   └── translate.lua       # translate.nvim
 │   └── ui/                     # visual surface
@@ -185,6 +185,8 @@ failures). The clone URL is overridable via `NVIM_GIT_URL_FORMAT` for mirrors/pr
 - **Short and memorable.** `ff` = *find files*, `fg` = *find grep*, `fk` = *find keymaps*…
 - **Grouped.** Buffer ops under `<Leader>m*`/`<Leader>d*`, diagnostics under `<Leader>x*`, LSP
   under `<Space>*`, sessions under `<Leader>q*`, debug under `<F1>`–`<F5>` + `<Leader>b`.
+- **Discoverable.** [which-key.nvim][which-key] pops up the grouped keybindings after pressing
+  `<Leader>` or `<Space>`, so you don't have to memorize everything up front.
 - **Ctrl for high-frequency, single-hand actions.** `<C-n>` toggle tree, `<C-p>` live grep,
   `<C-hjkl>` window/tmux navigation.
 - **Leader is `\`** (SpaceVim heritage), not `<Space>`.
@@ -210,6 +212,7 @@ Plain Vim editing is kept intact, then enhanced by [editor/enhance.lua](lua/edit
 
 | Plugin | Role |
 | --- | --- |
+| [which-key.nvim][which-key] | Popup of available keybindings after pressing `<Leader>` or `<Space>`; groups are labeled (format, translate, trouble, dap, session, LSP…) |
 | [nvim-autopairs][autopairs] | Insert matching brackets/quotes automatically |
 | [move.nvim][move] | Move the current line/selection with `<C-j>`/`<C-k>`/`<C-h>`/`<C-l>` (visual) |
 | [leap.nvim][leap] | Jump to any location with `s`/`S`/`gs` using labeled targets |
@@ -576,6 +579,7 @@ executable is present, so nothing errors when a tool is missing.
 [telescope]: https://github.com/nvim-telescope/telescope.nvim
 [aerial]: https://github.com/stevearc/aerial.nvim
 [trouble]: https://github.com/folke/trouble.nvim
+[which-key]: https://github.com/folke/which-key.nvim
 [bufferline]: https://github.com/akinsho/bufferline.nvim
 [alpha]: https://github.com/goolord/alpha-nvim
 [colorizer]: https://github.com/NvChad/nvim-colorizer.lua

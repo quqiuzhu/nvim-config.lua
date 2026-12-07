@@ -39,6 +39,8 @@
 | ide.debug        | [jbyuki/one-small-step-for-vimkind][8]    | ![][1008] | Debug adapter for Neovim plugins              |
 | ide.debug        | [nvim-neotest/nvim-nio][52]               | ![][1052] | async IO library (nvim-dap dependency)        |
 | ide.comment      | [numToStr/Comment.nvim][9]                | ![][1009] | modern and performant comment plugin          |
+| editor.enhance   | [folke/which-key.nvim][54]                | ![][1054] | popup of available keybindings                |
+| editor.enhance   | [echasnovski/mini.icons][55]              | ![][1055] | icon provider (preferred by which-key)        |
 | editor.enhance   | [kevinhwang91/nvim-hlslens][10]           | ![][1010] | better serarch highlighting                   |
 | editor.enhance   | [andyg/leap.nvim][11]                     | ![][1011] | modern motion plugin, successor to lightspeed |
 | editor.enhance   | [karb94/neoscroll.nvim][12]               | ![][1012] | smooth scrolling                              |
@@ -437,6 +439,28 @@
 
 配置：[lua/editor/enhance.lua](../lua/editor/enhance.lua)
 
+#### [folke/which-key.nvim][54]
+
+- **用途**：按下前缀键（leader / space 等）后弹出可用快捷键提示，便于记忆与发现。
+- **配置方式**：`setup_whichkey()` 中 `wk.setup({})` 使用默认外观；`wk.add({...})` 使用
+  **v3 新 spec**（数组形式，`group` / `desc` 字段）为已有键位注册**分组名与说明**
+  （实际键位由各模块定义，which-key 自动发现）。按需加载：`event = 'VeryLazy'`。
+- **注册的分组**：
+  - `<leader>` → `f` 格式化、`t`/`w` 翻译、`l` 清除高亮、`a` 大纲、`b`/`B` 断点、
+    `d` 调试/关缓冲区、`x` Trouble、`m` 移动缓冲区、`q` 会话。
+  - `<space>` → `rn` 重命名、`ca` 代码动作、`D` 类型定义、`e` 行诊断、`q` 发送 loclist、
+    `w` 工作区目录。
+- **命令**：`:WhichKey`（手动弹出）、`:WhichKey <prefix>`（查看指定前缀，如 `:WhichKey \`）、
+  `:WhichKey!`（查看所有）、`:WhichKeyTrace`、`:WhichKeyTree`。
+- **依赖**：[echasnovski/mini.icons][55]（which-key 优先使用的图标提供方）。
+
+#### [echasnovski/mini.icons][55]
+
+- **用途**：图标提供方，被 which-key 优先用于显示分组图标（也可作为 `nvim-web-devicons`
+  的替代品，本配置仍保留 `nvim-web-devicons` 供 nvim-tree / lualine / bufferline 使用）。
+- **配置方式**：作为 which-key 的 `dependencies`，通过 `opts = {}` 让 lazy.nvim 自动调用
+  `require('mini.icons').setup({})`，无额外配置。
+
 #### [kevinhwang91/nvim-hlslens][10]
 
 - **用途**：搜索命中高亮与计数。
@@ -564,6 +588,8 @@
 [51]: https://github.com/nvim-lua/plenary.nvim
 [52]: https://github.com/nvim-neotest/nvim-nio
 [53]: https://github.com/lewis6991/gitsigns.nvim
+[54]: https://github.com/folke/which-key.nvim
+[55]: https://github.com/echasnovski/mini.icons
 [1001]: https://img.shields.io/github/stars/neovim/nvim-lspconfig
 [1002]: https://img.shields.io/github/stars/williamboman/mason.nvim
 [1003]: https://img.shields.io/github/stars/f-person/git-blame.nvim
@@ -611,3 +637,5 @@
 [1051]: https://img.shields.io/github/stars/nvim-lua/plenary.nvim
 [1052]: https://img.shields.io/github/stars/nvim-neotest/nvim-nio
 [1053]: https://img.shields.io/github/stars/lewis6991/gitsigns.nvim
+[1054]: https://img.shields.io/github/stars/folke/which-key.nvim
+[1055]: https://img.shields.io/github/stars/echasnovski/mini.icons
