@@ -144,26 +144,29 @@ function theme:plugins()
             priority = 1000,
             config = setup_onedark,
         },
+        -- 其余配色按需加载: lazy = true 时, 仅在执行 `:colorscheme <name>` 时由
+        -- lazy.nvim 的 ColorSchemePre 钩子自动加载, 不占用启动时间。
+        -- 当前使用的 onedark 保持 lazy = false 于启动阶段加载。
         {
             'folke/tokyonight.nvim',
-            lazy = false,
+            lazy = true,
             priority = 1000,
             opts = {},
         },
         {
             'catppuccin/nvim',
             name = 'catppuccin',
-            lazy = false,
+            lazy = true,
             priority = 1000,
         },
         {
             'rebelot/kanagawa.nvim',
-            lazy = false,
+            lazy = true,
             priority = 1000,
         },
         {
             'ellisonleao/gruvbox.nvim',
-            lazy = false,
+            lazy = true,
             priority = 1000,
         },
         {

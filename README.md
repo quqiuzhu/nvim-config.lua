@@ -63,7 +63,7 @@ capabilities that turn a plain text editor into an IDE are:
 | Formatting            | Deterministic code style, on demand or on save                            |
 | Refactoring           | Rename symbol, code actions, quick fixes                                  |
 | Debugging             | Breakpoints, stepping, variables, call stack, watch/repl                  |
-| Version control       | Blame, diff, hunks, commit from the editor                                |
+| Version control       | Blame, branch/diff status, hunks navigation                               |
 | Build / run / terminal| Embedded terminal, task runners, test runners                             |
 | Multi-language        | The above working across many languages, not just one                     |
 
@@ -118,7 +118,7 @@ nvim-config.lua/
 │   │   ├── lint.lua            # nvim-lint + mason-tool-installer
 │   │   ├── debug.lua           # nvim-dap + dap-ui
 │   │   ├── comment.lua         # Comment.nvim
-│   │   └── git.lua             # git-blame
+│   │   └── git.lua             # git-blame + gitsigns
 │   ├── editor/                 # editing ergonomics
 │   │   ├── enhance.lua         # hlslens, leap, neoscroll, autopairs, move, persistence
 │   │   ├── tmux.lua            # Navigator (nvim <-> tmux panes)
@@ -197,7 +197,7 @@ failures). The clone URL is overridable via `NVIM_GIT_URL_FORMAT` for mirrors/pr
 - Plugins are lazy-loaded by `event`/`cmd`/`keys`/`ft` (e.g. telescope on keys, conform on
   `BufWritePre`, lint on `BufReadPre`, aerial on `VeryLazy`).
 - `nvim-treesitter` runs at `priority = 900` with `lazy = false` because highlighting must be
-  ready early; colorschemes run at `priority = 1000`.
+  ready early; the active colorscheme runs at `priority = 1000`, while the others load on demand.
 - `updatetime = 300`, `timeoutlen = 800` balance responsiveness against accidental triggers.
 - External tool installation (mason) is **not** run at startup (`run_on_start = false` in
   [lint.lua](lua/ide/lint.lua)) to keep the first paint clean.
@@ -286,10 +286,18 @@ the tables in [format.lua](lua/ide/format.lua) / [lint.lua](lua/ide/lint.lua).
 
 ### Version control
 
+- [git.lua](lua/ide/git.lua) keeps Git integration intentionally small:
+
+| Plugin | Role |
+| --- | --- |
+| [git-blame.nvim][gitblame] | Show per-line blame and open the commit in a browser |
+| [gitsigns.nvim][gitsigns] | Show added/changed/deleted line markers in the sign column |
+
 - [git-blame.nvim][gitblame] shows per-line blame (disabled in tree/outline buffers). Use
   `:GitBlameToggle`, `:GitBlameOpenCommitURL` etc.
+- [gitsigns.nvim][gitsigns] adds lightweight signcolumn markers for added/changed/deleted lines.
 - [lualine][lualine] shows the current branch and diff stats; [nvim-tree][nvim-tree] shows
-  per-file git status glyphs and `[c`/`]c` jump between changes.
+  per-file git status glyphs.
 
 ### Search & navigation
 
@@ -301,8 +309,8 @@ the tables in [format.lua](lua/ide/format.lua) / [lint.lua](lua/ide/lint.lua).
 
 ### UI
 
-- Five colorschemes configured in [theme.lua](lua/ui/theme.lua): **onedark** (default),
-  tokyonight, catppuccin, kanagawa, gruvbox — switch with `:colorscheme <name>`.
+- Five colorschemes are available in [theme.lua](lua/ui/theme.lua): **onedark** loads at startup,
+  while tokyonight, catppuccin, kanagawa, and gruvbox load on demand via `:colorscheme <name>`.
 - [lualine][lualine] statusline: mode, file, location, diagnostics, LSP client, encoding,
   fileformat, git branch/diff.
 - [bufferline][bufferline] renders buffers (not tabs) in the tabline, with diagnostics off.
@@ -542,7 +550,7 @@ executable is present, so nothing errors when a tool is missing.
 [lazy]: https://github.com/folke/lazy.nvim
 [autopairs]: https://github.com/windwp/nvim-autopairs
 [move]: https://github.com/fedepujol/move.nvim
-[leap]: https://github.com/ggandor/leap.nvim
+[leap]: https://codeberg.org/andyg/leap.nvim
 [neoscroll]: https://github.com/karb94/neoscroll.nvim
 [hlslens]: https://github.com/kevinhwang91/nvim-hlslens
 [comment]: https://github.com/numToStr/Comment.nvim
@@ -562,6 +570,7 @@ executable is present, so nothing errors when a tool is missing.
 [osv]: https://github.com/jbyuki/one-small-step-for-vimkind
 [treesitter]: https://github.com/nvim-treesitter/nvim-treesitter
 [gitblame]: https://github.com/f-person/git-blame.nvim
+[gitsigns]: https://github.com/lewis6991/gitsigns.nvim
 [lualine]: https://github.com/nvim-lualine/lualine.nvim
 [nvim-tree]: https://github.com/nvim-tree/nvim-tree.lua
 [telescope]: https://github.com/nvim-telescope/telescope.nvim
